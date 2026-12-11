@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: organ-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt "tensorflow-cpu==2.19.*" "pennylane==0.40.0" "autoray<0.8" && python convert.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
