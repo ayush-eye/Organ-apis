@@ -29,10 +29,11 @@ class PennyLaneQuantumLayer(tf.keras.layers.Layer):
         self.quantum_weights = self.add_weight(name="quantum_weights", shape=(3, 6, 3))
 
     def call(self, inputs):
-        def one(s):
+        outputs = []
+        for s in inputs:  # plain loop, no tf.map_fn
             r = circuit(tf.cast(s, tf.float64), tf.cast(self.quantum_weights, tf.float64))
-            return tf.stack([tf.cast(v, tf.float32) for v in r])
-        return tf.map_fn(one, inputs, fn_output_signature=tf.TensorSpec((6,), tf.float32))
+            outputs.append(tf.stack([tf.cast(v, tf.float32) for v in r]))
+        return tf.stack(outputs)
 
     def compute_output_shape(self, input_shape):
         return (input_shape[0], 6)
