@@ -7,6 +7,11 @@ import tensorflow as tf
 from app import infer
 from organ_config import ORGAN_REGISTRY
 
+
+# Turn off training-only augmentation before models are loaded
+for name in ["RandomFlip", "RandomRotation", "RandomZoom", "RandomContrast"]:
+    getattr(tf.keras.layers, name).call = lambda self, inputs, *args, **kwargs: inputs
+
 dev = qml.device("default.qubit", wires=6)
 
 @qml.qnode(dev, interface="tf", diff_method="backprop")
