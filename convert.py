@@ -78,3 +78,4 @@ for organ, cfg in ORGAN_REGISTRY.items():
               f"max difference={diff:.6f}", "OK" if diff < 1e-3 and n == len(cfg["classes"]) else "MISMATCH")
     except Exception as e:
         print(f"{organ}: FAILED -> {e}")
+        raise
